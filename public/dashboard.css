@@ -1,0 +1,52 @@
+:root {
+            --wood-primary: #382c1e;
+            --wood-secondary: #634832;
+            --amber-gold: #fbbf24;
+        }
+
+        
+        .snap-container { overflow-y: auto; }
+        .heading-font { font-family: 'Playfair Display', serif; }
+        
+        .snap-container { 
+            height: 100%;
+            scroll-snap-type: y mandatory; 
+            overflow-y: scroll; 
+            scroll-behavior: smooth; 
+            -ms-overflow-style: none;  
+            scrollbar-width: none; 
+        }
+        .snap-container::-webkit-scrollbar { display: none; }
+
+        .snap-section { 
+            min-height: auto;  
+            scroll-snap-align: start; 
+            padding: 2rem; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .wood-gradient { background: linear-gradient(135deg, var(--wood-primary) 0%, var(--wood-secondary) 100%); }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.4); 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: rgba(255,255,255,0.6); }
+        .nav-item:hover { background: rgba(251, 191, 36, 0.1); color: var(--amber-gold); transform: translateX(5px); }
+        .nav-active { background: var(--amber-gold) !important; color: #000 !important; }
+
+        .stat-card { transition: transform 0.3s ease; border-left: 5px solid transparent; }
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .upload-area { border: 2px dashed #cbd5e1; transition: 0.3s; }
+        .upload-area:hover { border-color: var(--amber-gold); background: #fffbeb; }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+        .status-pulse { animation: pulse-gold 2s infinite; }

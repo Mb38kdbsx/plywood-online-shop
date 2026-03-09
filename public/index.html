@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALH DAN MAI GORO | Premium Plywood & Timber</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wood-dark: #2d2419;
+            --wood-light: #4a3725;
+            --amber-gold: #fbbf24;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .heading-font { font-family: 'Playfair Display', serif; }
+        
+        .wood-gradient { background: linear-gradient(135deg, var(--wood-dark) 0%, var(--wood-light) 100%); }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8)); }
+        
+        /* Modal Logic */
+        #authModal { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        #authModal.active { display: flex; opacity: 1; }
+        .hidden-form { display: none; }
+        .visible-form { display: block; }
+
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1510; }
+        ::-webkit-scrollbar-thumb { background: #fbbf24; border-radius: 10px; }
+
+        /* Navbar scroll state */
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav id="navbar" class="fixed w-full z-50 px-6 py-6 transition-all duration-300 bg-transparent border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold heading-font text-white tracking-tight">
+                ALH DAN <span class="text-amber-400">MAI GORO</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 text-white font-medium">
+                <a href="#products" class="hover:text-amber-400 transition">Inventory</a>
+                <a href="#about" class="hover:text-amber-400 transition">Our Legacy</a>
+                <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="openModal('login')" class="text-white font-semibold px-4 hover:text-amber-400 transition">Login</button>
+                <button onclick="openModal('register')" class="bg-amber-500 hover:bg-amber-600 text-black px-6 py-3 rounded-full font-bold transition-all">
+                    GET STARTED
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover" alt="Timber background">
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl">
+            <span class="text-amber-400 font-bold tracking-widest uppercase text-sm mb-4 block">Est. 1995 | Excellence in Wood</span>
+            <h1 class="text-5xl md:text-7xl font-bold text-white heading-font mb-6 leading-tight">
+                Premium Plywood & <br> <span class="italic">Industrial Timber</span>
+            </h1>
+            <p class="text-slate-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                The backbone of Nigeria's finest architecture. We deliver strength, durability, and nationwide reliability.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#products" class="bg-amber-500 text-black font-bold px-10 py-4 rounded-xl hover:bg-amber-600 transition-all text-lg">View Inventory</a>
+                <button onclick="openModal('register')" class="bg-white/10 backdrop-blur-md text-white border border-white/20 font-bold px-10 py-4 rounded-xl hover:bg-white/20 transition-all text-lg">Join Network</button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 text-sm flex flex-col items-center animate-bounce">
+            <span>Scroll to Explore</span>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </header>
+
+    <section id="products" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <h2 class="text-4xl font-bold heading-font">Our Premium Stock</h2>
+                <div class="w-20 h-1.5 bg-amber-500 mt-4"></div>
+            </div>
+            <p class="text-slate-500 max-w-xs text-right hidden md:block">Hand-selected timber processed with industrial precision.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100 hover-lift">
+                <div class="h-64 bg-slate-200 overflow-hidden relative">
+                    <img src="https://argent.ng/wp-content/uploads/2025/07/Marine-Boards-in-Lagos-Marine-Plywood-Argent-1024x683.jpg" class="w-full h-full object-cover" alt="Marine Plywood">
+                    <span class="absolute top-4 left-4 bg-black/70 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md">WATERPROOF</span>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-bold mb-2">Marine Plywood</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">Engineered for extreme moisture resistance and high structural integrity.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-slate-800">₦50,000<span class="text-sm font-normal text-slate-400">/sheet</span></span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-amber-500 hover:text-black transition-colors">
+                            <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100 hover-lift">
+                <div class="h-64 bg-slate-200 overflow-hidden relative">
+                    <img src="https://api.buildingsandmoreng.com/storage/5136/IMG-20230417-WA0029.jpg" class="w-full h-full object-cover" alt="Fancy Birch">
+                    <span class="absolute top-4 left-4 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-full">INTERIOR</span>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-bold mb-2">MDF</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">The luxury choice for cabinet making and high-end furniture finishes.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-slate-800">₦21,000<span class="text-sm font-normal text-slate-400">/sheet</span></span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-amber-500 hover:text-black transition-colors">
+                            <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100 hover-lift">
+                <div class="h-64 bg-slate-200 overflow-hidden relative">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtwlRZXujbKVt0FznYvaXdcTdFg8kyprlJzw&s" class="w-full h-full object-cover" alt="Oak">
+                    <span class="absolute top-4 left-4 bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-full">DURABLE</span>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-2xl font-bold mb-2"> Plank</h3>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">Solid hardwood for flooring and architectural structural supports.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-slate-800">₦2,500<span class="text-sm font-normal text-slate-400">/plank</span></span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-amber-500 hover:text-black transition-colors">
+                            <i data-lucide="shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-amber-400 font-bold uppercase tracking-widest text-sm">Our Legacy</span>
+                <h2 class="text-4xl md:text-5xl font-bold heading-font mt-4 mb-6">Built on Trust, <br> Carved in Wood.</h2>
+                <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                    For over 30 years, Alh Dan Mai Goro has been the primary supplier for major construction projects across Nigeria.
+                </p>
+                <div class="grid grid-cols-3 gap-8">
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">500+</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-tighter">B2B Clients</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">20+</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-tighter">Cities</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-amber-500">100%</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-tighter">Reliability</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1589939705384-5185138a04b9?q=80&w=2070" alt="Construction" class="rounded-[40px] border-8 border-white/5">
+                <div class="absolute -bottom-6 -left-6 bg-amber-500 p-6 rounded-3xl text-black shadow-2xl hidden md:block">
+                    <i data-lucide="award" class="mb-2"></i>
+                    <p class="font-bold">#1 Rated Supplier <br> in kaduna State</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-black py-16 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="md:col-span-2">
+                <h2 class="text-2xl font-bold heading-font mb-4">ALH DAN <span class="text-amber-400">MAI GORO</span></h2>
+                <p class="text-slate-500 mb-6">Nigeria's premier destination for high-quality timber.</p>
+                <div class="flex justify-center md:justify-start gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-amber-500 hover:text-black transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-amber-500 hover:text-black transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Inventory</h4>
+                <ul class="space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-white transition">Marine Plywood</a></li>
+                    <li><a href="#" class="hover:text-white transition">Fancy Birch</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Company</h4>
+                <ul class="space-y-4 text-slate-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="authModal" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
+        <button onclick="closeModal()" class="absolute top-8 right-8 text-white/50 hover:text-white transition">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+
+        <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 shadow-2xl rounded-[40px] overflow-hidden border border-white/10">
+            <div class="wood-gradient p-12 text-white flex flex-col justify-between hidden lg:flex">
+                <h1 class="text-4xl font-bold heading-font italic">ALH DAN <br><span class="text-amber-400">MAI GORO</span></h1>
+                
+                <div id="loginSideText" class="visible-form">
+                    <h2 class="text-3xl font-bold">Welcome Back</h2>
+                    <p class="text-slate-300 mt-3">Access your commercial account and wholesale pricing.</p>
+                </div>
+
+                <div id="registerSideText" class="hidden-form">
+                    <h2 class="text-3xl font-bold">New Partner</h2>
+                    <p class="text-slate-300 mt-3">Join our network of contractors and architects.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 md:p-14">
+                <div id="loginView" class="visible-form">
+                    <h3 class="text-3xl font-black text-slate-800 mb-8">Sign In</h3>
+                    <form onsubmit="handleAuthSubmit(event)" class="space-y-5">
+                        <input type="email" required placeholder="Email Address" class="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none transition-all">
+                        <input type="password" required placeholder="Password" class="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none transition-all">
+                        <button type="submit" class="w-full wood-gradient text-white py-5 rounded-2xl font-bold">Access Dashboard</button>
+                    </form>
+                    <p class="mt-8 text-center text-sm text-slate-500">
+                        Don't have an account? <button onclick="toggleAuth()" class="text-amber-600 font-bold hover:underline">Create Account</button>
+                    </p>
+                </div>
+
+                <div id="registerView" class="hidden-form">
+                    <h3 class="text-3xl font-black text-slate-800 mb-8">Join Us</h3>
+                    <form onsubmit="handleAuthSubmit(event)" class="space-y-5">
+                        <input type="text" required placeholder="Business Name" class="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none transition-all">
+                        <input type="email" required placeholder="Work Email" class="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none transition-all">
+                        <input type="password" required placeholder="Password" class="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none transition-all">
+                        <button type="submit" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-bold">Complete Registration</button>
+                    </form>
+                    <p class="mt-8 text-center text-sm text-slate-500">
+                        Already a partner? <button onclick="toggleAuth()" class="text-amber-600 font-bold hover:underline">Sign In</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script>
+lucide.createIcons();
+
+const modal = document.getElementById("authModal");
+const loginView = document.getElementById("loginView");
+const registerView = document.getElementById("registerView");
+const loginSideText = document.getElementById("loginSideText");
+const registerSideText = document.getElementById("registerSideText");
+
+// Open Modal
+function openModal(type) {
+    modal.classList.add("active");
+    type === "login" ? showLogin() : showRegister();
+}
+
+// Close Modal
+function closeModal() {
+    modal.classList.remove("active");
+}
+
+// Toggle Forms
+function toggleAuth() {
+    if (loginView.classList.contains("visible-form")) {
+        showRegister();
+    } else {
+        showLogin();
+    }
+}
+
+function showLogin() {
+    loginView.classList.remove("hidden-form");
+    loginView.classList.add("visible-form");
+
+    registerView.classList.remove("visible-form");
+    registerView.classList.add("hidden-form");
+
+    loginSideText.classList.remove("hidden-form");
+    loginSideText.classList.add("visible-form");
+
+    registerSideText.classList.remove("visible-form");
+    registerSideText.classList.add("hidden-form");
+}
+
+function showRegister() {
+    registerView.classList.remove("hidden-form");
+    registerView.classList.add("visible-form");
+
+    loginView.classList.remove("visible-form");
+    loginView.classList.add("hidden-form");
+
+    registerSideText.classList.remove("hidden-form");
+    registerSideText.classList.add("visible-form");
+
+    loginSideText.classList.remove("visible-form");
+    loginSideText.classList.add("hidden-form");
+}
+
+
+// ================= AUTH =================
+async function handleAuthSubmit(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    const inputs = form.querySelectorAll("input");
+    const button = form.querySelector("button");
+
+    button.disabled = true;
+
+    try {
+
+        // ================= LOGIN =================
+        if (loginView.classList.contains("visible-form")) {
+
+            button.innerText = "Signing In...";
+
+            const email = inputs[0].value;
+            const password = inputs[1].value;
+
+            const response = await fetch("http://localhost:5000/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert(data.message || "Login failed");
+                button.disabled = false;
+                button.innerText = "Access Dashboard";
+                return;
+            }
+
+            // Save session
+            localStorage.setItem("token", data.token);
+localStorage.setItem("role", data.user.role);
+
+
+
+            alert("Login successful!");
+            localStorage.setItem("email", data.user.email);
+localStorage.setItem("role", data.user.role);
+
+            // Redirect based on role
+            if (data.role === "admin") {
+                window.location.href = "/admin.html";
+            } else {
+                window.location.href = "/dashboard.html";
+            }
+
+        }
+
+        // ================= REGISTER =================
+        // ================= REGISTER =================
+else {
+
+    button.innerText = "Creating Account...";
+
+    const full_name = inputs[0].value;
+    const email = inputs[1].value;
+    const password = inputs[2].value;
+
+    const response = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: full_name,
+            email,
+            password
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.message || "Registration failed");
+        button.disabled = false;
+        button.innerText = "Complete Registration";
+        return;
+    }
+
+    alert("Registration successful! Please login.");
+    showLogin();
+}
+    } catch (error) {
+        console.error(error);
+        alert("Server error. Make sure backend is running on port 5000.");
+    }
+
+    button.disabled = false;
+    button.innerText = loginView.classList.contains("visible-form")
+        ? "Access Dashboard"
+        : "Complete Registration";
+}
+
+
+// Navbar Scroll Effect
+window.addEventListener("scroll", function () {
+    const navbar = document.getElementById("navbar");
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+
+// Close modal on outside click
+modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+});
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    const response = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+        // 🔥 Redirect to dashboard
+        window.location.href = "dashboard.html";
+    } else {
+        alert(result.message);
+    }
+});
+</script>
+</body>
+</html>
